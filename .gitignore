@@ -1,3 +1,4 @@
 stacks/
 .env
 *.swp
+!.env.example
