@@ -1,0 +1,107 @@
+networks:
+  absolute_cinema:
+    driver: bridge
+
+volumes:
+  postgres_data:
+
+services:
+  appsmith-ui:
+    image: index.docker.io/appsmith/appsmith-ce:latest
+    container_name: appsmith-ui
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./stacks:/appsmith-stacks
+    networks:
+      - absolute_cinema
+    depends_on:
+      db:
+        condition: service_healthy
+      mock-movielist-api:
+        condition: service_healthy
+      mock-moviecoords-api:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost/api/v1/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 180s
+
+  db:
+    image: postgres:13.1
+    container_name: cinema-db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - absolute_cinema
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  adminer:
+    image: adminer:latest
+    container_name: cinema-adminer
+    ports:
+      - "8080:8080"
+    networks:
+      - absolute_cinema
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mock-movielist-api:
+    image: svenwal/jsonplaceholder:latest
+    container_name: mock-movielist-api
+    ports:
+      - "3010:3000"
+    volumes:
+      - "./myapis/movies.json:/usr/src/app/db.json"
+    networks:
+      - absolute_cinema
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"require('http').get('http://127.0.0.1:3000/movies', res => process.exit(res.statusCode >= 200 && res.statusCode < 400 ? 0 : 1)).on('error', () => process.exit(1))\""
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  mock-moviecoords-api:
+      build:
+        context: ./myapis/locations-api
+        dockerfile: Dockerfile
+      image: movie-locations-coords-mock-api:latest
+      container_name: mock-moviecoords-api
+      ports:
+        - "3020:3000"
+      networks:
+        - absolute_cinema
+      restart: unless-stopped
+      healthcheck:
+        test:
+          [
+            "CMD-SHELL",
+            "node -e \"require('http').get('http://127.0.0.1:3000/locations', res => process.exit(res.statusCode >= 200 && res.statusCode < 400 ? 0 : 1)).on('error', () => process.exit(1))\""
+          ]
+        interval: 10s
+        timeout: 5s
+        retries: 3
+        start_period: 10s

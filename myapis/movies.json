@@ -1,0 +1,101 @@
+{
+  "movies": [
+    {
+      "id": "1",
+      "title": "Before Sunrise",
+      "year": 1995,
+      "cities": ["Vienna"],
+      "poster": "https://example.com/before-sunrise.jpg",
+      "synopsis": "A young man and woman meet on a train in Europe and spend a night walking and talking through Vienna."
+    },
+    {
+      "id": "2",
+      "title": "The Talented Mr. Ripley",
+      "year": 1999,
+      "cities": ["Rome", "Ischia", "Venice"],
+      "poster": "https://example.com/talented-mr-ripley.jpg",
+      "synopsis": "Tom Ripley travels across sun-drenched Italian cities and islands in a tale of identity and obsession."
+    },
+    {
+      "id": "3",
+      "title": "Lost in Translation",
+      "year": 2003,
+      "cities": ["Tokyo", "Kyoto"],
+      "poster": "https://example.com/lost-in-translation.jpg",
+      "synopsis": "Two lonely travelers form an unlikely bond amid late-night Tokyo neon and quiet shrines."
+    },
+    {
+      "id": "4",
+      "title": "Amélie",
+      "year": 2001,
+      "cities": ["Paris"],
+      "poster": "https://example.com/amelie.jpg",
+      "synopsis": "A shy waitress in Montmartre quietly orchestrates small moments of joy for people around her."
+    },
+    {
+      "id": "5",
+      "title": "The Lord of the Rings Trilogy",
+      "year": 2001,
+      "cities": ["Wellington", "Matamata"],
+      "poster": "https://example.com/lotr-trilogy.jpg",
+      "synopsis": "A fellowship sets out across Middle-earth to destroy the One Ring and save the free peoples."
+    },
+    {
+      "id": "6",
+      "title": "In Bruges",
+      "year": 2008,
+      "cities": ["Bruges"],
+      "poster": "https://example.com/in-bruges.jpg",
+      "synopsis": "Two hitmen lie low in the medieval canals and squares of Bruges while awaiting orders."
+    },
+    {
+      "id": "7",
+      "title": "Under the Tuscan Sun",
+      "year": 2003,
+      "cities": ["Cortona", "Rome"],
+      "poster": "https://example.com/under-tuscan-sun.jpg",
+      "synopsis": "A recently divorced writer buys an old Tuscan villa and rebuilds her life in Italy."
+    },
+    {
+      "id": "8",
+      "title": "Mamma Mia!",
+      "year": 2008,
+      "cities": ["Skopelos", "Skiathos"],
+      "poster": "https://example.com/mamma-mia.jpg",
+      "synopsis": "A bride-to-be on a Greek island invites three men from her mother's past to her wedding."
+    },
+    {
+      "id": "9",
+      "title": "The Sound of Music",
+      "year": 1965,
+      "cities": ["Salzburg"],
+      "poster": "https://example.com/sound-of-music.jpg",
+      "synopsis": "A spirited governess brings music back to a widowed naval captain's household in Salzburg."
+    },
+    {
+      "id": "10",
+      "title": "Indiana Jones and the Last Crusade",
+      "year": 1989,
+      "cities": ["Venice", "Petra"],
+      "poster": "https://example.com/last-crusade.jpg",
+      "synopsis": "Indiana Jones races to find the Holy Grail and rescue his kidnapped father."
+    },
+    {
+      "id": "11",
+      "title": "The Secret Life of Walter Mitty",
+      "year": 2013,
+      "cities": ["New York", "Stykkishólmur"],
+      "poster": "https://example.com/walter-mitty.jpg",
+      "synopsis": "A daydreaming photo manager embarks on a real-world journey from New York to Iceland."
+    },
+    {
+      "id": "12",
+      "title": "Rocky",
+      "year": 1976,
+      "cities": ["Philadelphia"],
+      "poster": "https://example.com/rocky.jpg",
+      "synopsis": "A small-time Philadelphia boxer gets a once-in-a-lifetime shot at the heavyweight title."
+    }
+  ],
+  "watchlist": []
+}
