@@ -2,3 +2,5 @@
 *.swp
 *.md
 *.txt
+.DS_Store
+Thumbs.db
